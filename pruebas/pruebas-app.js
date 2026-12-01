@@ -118,6 +118,9 @@ prueba('Términos y privacidad', 'El total explica que es una estimación y la p
   return leerWeb('calculadora/').then(function(h){
     verdadero(/class="res-bajada">Estimación de lo que recibirías al firmar el finiquito, ya restados los descuentos\.</.test(h), 'falta la frase bajo el total');
     verdadero(/<span class="chip chip-grande">Según la normativa vigente<\/span>/.test(h), 'la píldora junto al total debe ir sin ícono');
+    return leer('web/calculadora/informe.js').then(function(js){
+      verdadero(/'<p class="inf-chip">Según la normativa vigente, con los datos ingresados<\/p>/.test(js), 'en el resumen en PDF la píldora también va sin ✓');
+    });
   });
 });
 prueba('Términos y privacidad', 'Las causas de término caben en la casilla del celular', function(){
