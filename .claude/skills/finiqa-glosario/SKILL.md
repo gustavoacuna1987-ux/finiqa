@@ -12,7 +12,7 @@ Términos con un significado propio en este proyecto. Si una palabra de aquí ap
 | Término | Qué significa en Finiqa |
 |---|---|
 | **Finiqa** | El nombre, siempre así. Nunca «FiniQA» (confunde la pronunciación) ni «Finiquito Claro» (descartado). |
-| **Finiqa Pro** | La parte de pago, aún no existe: herramientas para empleadores MIPYME y sindicatos (documentos de finiquito, varios casos, informe para el expediente). Lo gratis sigue gratis. |
+| **Finiqa Pro** | La parte de pago, aún no existe: herramientas para empleadores MIPYME y sindicatos (documentos de finiquito, varios casos, informe para el expediente). Lo gratis sigue gratis. Se describe en tres lugares que deben decir lo mismo: la tarjeta «Soy empresa o sindicato» de la portada, la tarjeta Pro del resultado de la calculadora y `/pro/`. |
 | **Resumen de tu cálculo** (resumen PDF) | Lo que sale al imprimir o guardar en PDF el resultado. Es **gratis**. No confundir con el «informe de cálculo para empresas», que sería Pro. |
 | **Liquidación** | La **liquidación de sueldo** mensual que la persona sube para llenar los campos. |
 | **Finiquito** | El documento de término del contrato. Finiqa estima lo que debería decir. |
