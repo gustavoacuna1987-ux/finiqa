@@ -10,7 +10,7 @@ La UF y la UTM se actualizan solas todos los días y no se anotan aquí.
 
 ## 05-12-2026 (**urgente**)
 
-- Sin cambios en la página ni en los cálculos. Se protegió un archivo privado de trabajo para que nunca se suba por error al repositorio público. No se había subido.
+- Sin cambios en la página ni en los cálculos. Se protegió un archivo privado de trabajo para que nunca se suba por error al repositorio público. No se había subido. (PR #32)
 
 ## 28-11-2026
 
