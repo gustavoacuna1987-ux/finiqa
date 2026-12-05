@@ -13,3 +13,6 @@ docs/privado/
 _sitio/
 *.pptx
 *.key
+
+# Contexto privado que Claude Code carga en cada sesión
+CLAUDE.local.md
