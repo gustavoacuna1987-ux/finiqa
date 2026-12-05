@@ -113,6 +113,24 @@ prueba('Términos y privacidad', 'La calculadora enlaza los términos y la priva
     verdadero(/artículos 159 a 178 del Código del Trabajo/.test(h), 'faltan las bases legales en el pie');
   });
 });
+/* Textos aprobados el 30-11 (Chat): frase bajo el total, píldora sin ✓, causas cortas y boleta en vivo. Solo pantalla: el motor y el PDF no cambian. */
+prueba('Términos y privacidad', 'El total explica que es una estimación y la píldora no lleva ✓', function(){
+  return leerWeb('calculadora/').then(function(h){
+    verdadero(/class="res-bajada">Estimación de lo que recibirías al firmar el finiquito, ya restados los descuentos\.</.test(h), 'falta la frase bajo el total');
+    verdadero(/<span class="chip chip-grande">Según la normativa vigente<\/span>/.test(h), 'la píldora junto al total debe ir sin ícono');
+    return leer('web/calculadora/informe.js').then(function(js){
+      verdadero(/'<p class="inf-chip">Según la normativa vigente, con los datos ingresados<\/p>/.test(js), 'en el resumen en PDF la píldora también va sin ✓');
+    });
+  });
+});
+prueba('Términos y privacidad', 'Las causas de término caben en la casilla del celular', function(){
+  return leerWeb('calculadora/').then(function(h){
+    var sel=(h.match(/<select id="causal"[\s\S]*?<\/select>/)||[''])[0];
+    var ops=[]; sel.replace(/<option value="[^"]+">([^<]+)<\/option>/g, function(_, t){ ops.push(t); });
+    igual(ops, ['Necesidades de la empresa','Desahucio (gerentes)','Despido por una falta','Liquidación o quiebra','Renuncia voluntaria','Mutuo acuerdo','Venció el plazo fijo','Terminó la obra o faena','Fuerza mayor','Autodespido']);
+    ops.forEach(function(t){ verdadero(t.length<=25, 'más de 25 caracteres: '+t); });
+  });
+});
 prueba('Términos y privacidad', 'Las páginas legales están completas', function(){
   return Promise.all([leerWeb('terminos/'), leerWeb('privacidad/')]).then(function(r){
     var ter=r[0], pri=r[1];

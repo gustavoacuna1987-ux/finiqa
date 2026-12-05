@@ -48,7 +48,7 @@ function armar(R, extra){
     return st ? '<li><span>'+g[1]+'</span><span class="inf-puntos"></span><span class="inf-cifra">'+(g[0]==='desc'?'−':'')+money(st)+'</span></li>' : '';
   }).join('');
   h+='<section class="inf-resumen"><div class="inf-total"><p class="inf-etiqueta">Total a recibir</p><p class="inf-monto">'+money(R.total)+'</p>'+
-     '<p class="inf-chip">'+CHECK+'Según la normativa vigente, con los datos ingresados</p></div>'+
+     '<p class="inf-chip">Según la normativa vigente, con los datos ingresados</p></div>'+  // sin ✓, igual que en pantalla (30-11)
      (filas ? '<ul class="inf-boleta">'+filas+'<li class="inf-boleta-total"><span>Total</span><span class="inf-puntos"></span><span class="inf-cifra">'+money(R.total)+'</span></li></ul>' : '')+'</section>';
 
   // Datos usados

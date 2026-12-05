@@ -222,7 +222,8 @@ function renderCmp(R){
 
 /* ---------- Boleta en vivo ---------- */
 // Montos del motor agrupados como en la boleta. Mientras no llegas al paso donde se ingresa un dato, se muestra "paso N".
-var BOLETA=[['ias','Años de servicio',2],['aviso','Aviso previo',2],['vac','Vacaciones',3],['rem','Último sueldo',3],['vol','Indemnización voluntaria',3,true],['desc','Descuentos',3]];
+// Nombres cortos para no expertos (aprobados el 30-11). «Último sueldo» se mantiene: también suma bonos, comisiones, horas extra y reembolsos pendientes.
+var BOLETA=[['ias','Por antigüedad',2],['aviso','Mes de aviso',2],['vac','Vacaciones',3],['rem','Último sueldo',3],['vol','Pago adicional',3,true],['desc','Descuentos',3]];
 function renderBoleta(R){
   var h='';
   BOLETA.forEach(function(b){
