@@ -8,6 +8,15 @@ La UF y la UTM se actualizan solas todos los días y no se anotan aquí.
 
 - (Nada pendiente todavía.)
 
+## 05-12-2026 (publicación semanal del viernes 04-12)
+
+- La calculadora es más cómoda en el celular: el primer paso es más corto y los botones «Elegir archivo» e «Ingresar los montos a mano» se ven sin bajar.
+- El aviso «Referencial» junto al total se ve más grande.
+- Los botones y enlaces chicos son más fáciles de tocar.
+- Con lector de pantalla, ya no se lee todo a cada tecla: se anuncia solo el total, y cada campo lee su ayuda.
+- En iPhone, el pie explica el camino actual para agregar Finiqa al inicio.
+- No cambió ningún cálculo. (PR #29)
+
 ## 05-12-2026 (**urgente**)
 
 - Sin cambios en la página ni en los cálculos. Se protegió un archivo privado de trabajo para que nunca se suba por error al repositorio público. No se había subido. (PR #32)
