@@ -92,11 +92,13 @@ prueba(GRUPO, 'El control de carga acepta PDF y fotos, sin cámara ni botón apa
 });
 prueba(GRUPO, 'La carga guía al PDF y al escáner del teléfono; la foto queda «en prueba»', function(){
   return leer('web/calculadora/index.html').then(function(h){
-    verdadero(/Lo mejor es el PDF que entrega tu empresa o su portal de remuneraciones\. ¿La tienes en papel\? Escanéala con tu teléfono y sube el PDF\./.test(h), 'falta la recomendación del PDF y del escáner');
+    var caja=(h.match(/<div class="drop" id="dropZone">[\s\S]*?<\/div>\s*<label/)||[''])[0];
+    verdadero(/¿La tienes en papel\? Escanéala con tu teléfono y sube el PDF\./.test(caja), 'falta la recomendación del escáner en el recuadro del PDF');
     var ayuda=(h.match(/<details class="more" id="ayudaEscanear">[\s\S]*?<\/details>/)||[''])[0];
+    verdadero(/Lo mejor es el PDF que entrega tu empresa o su portal de remuneraciones\./.test(ayuda), 'falta la recomendación del PDF de la empresa');
     verdadero(/¿Cómo la escaneo con el teléfono\?/.test(ayuda), 'falta «¿Cómo la escaneo con el teléfono?»');
     verdadero(/Archivos[\s\S]*Escanear documentos/.test(ayuda) && /Google Drive[\s\S]*Escanear/.test(ayuda), 'faltan los pasos para iPhone y Android');
-    verdadero(/id="fotoBeta">También puedes subir una foto \(en prueba\)/.test(h), 'falta el aviso de la foto en prueba');
+    verdadero(/id="fotoBeta">También puedes subir una foto \(en prueba\)/.test(ayuda), 'falta el aviso de la foto en prueba (dentro de la ayuda plegada)');
   });
 });
 prueba(GRUPO, 'La barra de avance es accesible y tiene Cancelar y el aviso de privacidad', function(){

@@ -111,7 +111,9 @@ p{margin:0}
 .pie{border-top:1px solid var(--soft);margin-top:24px}
 .pie-interior{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px));font-size:14px;color:var(--muted)}
 .pie-interior > div{max-width:680px;display:flex;flex-direction:column;gap:8px}
-.pie-enlaces{display:flex;flex-wrap:wrap;gap:8px 20px}
+.pie-enlaces{display:flex;flex-wrap:wrap;gap:24px 20px;margin:4px 0}
+/* Área para tocar de 44 px de alto sin cambiar cómo se ven. */
+.pie-enlaces a{display:inline-block;padding:12px 0;margin:-12px 0}
 .pie a{text-decoration:underline;text-underline-offset:2px}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
