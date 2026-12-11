@@ -198,6 +198,7 @@ function render(){
 
   lastR=R;
   renderInforme(R);
+  describirCampos();
 }
 // Resumen imprimible ("Resumen de tu cálculo"): se rehace con cada cálculo para que imprimir siempre esté al día.
 function renderInforme(R){
@@ -240,6 +241,30 @@ function renderBoleta(R){
   $('mbLbl').textContent=completa?'Total estimado':'Subtotal';
   $('mbTotal').textContent=money(R.total);
   $('mobilebar').hidden=!R.total;
+  anunciarTotal((completa?'Total estimado: ':'Subtotal: ')+money(R.total));
+}
+// Lector de pantalla: solo el total y un momento después de la última tecla. Al abrir la página no se anuncia.
+var vozDicha=null, vozTimer=0;
+function anunciarTotal(t){
+  clearTimeout(vozTimer);
+  if(vozDicha===null){ vozDicha=t; return; }
+  if(t===vozDicha) return;
+  vozTimer=setTimeout(function(){ vozDicha=t; $('totalVoz').textContent=t; }, 1500);
+}
+// Lector de pantalla: cada campo lee su ayuda y sus avisos (error o dato raro) al recibir el foco.
+var idAyuda=0;
+function describirCampos(){
+  document.querySelectorAll('#form .field').forEach(function(f){
+    var el=f.querySelector('[role=radiogroup]') || f.querySelector('input:not([type=radio]):not([type=file]),select,textarea');
+    if(!el || el.closest('.field')!==f) return;
+    var ids=[];
+    f.querySelectorAll('.err, .campo-raro, .hint').forEach(function(p){
+      if(p.hidden || p.closest('.field')!==f) return;
+      if(!p.id) p.id='ayuda'+(++idAyuda);
+      ids.push(p.id);
+    });
+    if(ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  });
 }
 
 /* ---------- Paso a paso (solo presentación: todos los campos siguen en la página) ---------- */

@@ -13,6 +13,8 @@
 .calc-acciones{display:flex;flex-wrap:wrap;gap:8px}
 .banner{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;background:var(--chip);color:var(--chipText);border-radius:14px;padding:12px 16px;font-size:15px}
 .banner .enlace{color:inherit;font-weight:600}
+/* Enlaces sueltos: área para tocar de 44 px de alto sin cambiar cómo se ven (relleno que se compensa con margen negativo). */
+.banner .enlace,#btnParams{padding:12px 0;margin:-12px 0}
 /* Celular: cabecera más corta para que el paso aparezca en la primera pantalla */
 @media (max-width:640px){
   .calc{gap:18px;padding-top:4px}
@@ -146,7 +148,7 @@ details.plegable > summary::after{content:"Mostrar";flex:none;font-size:14px;fon
 details.plegable[open] > summary::after{content:"Ocultar"}
 details.plegable[open]{padding-bottom:16px}
 details.plegable > .grid,details.plegable > .sub{margin-top:8px}
-details.more > summary{cursor:pointer;color:var(--brand);font-size:14px;font-weight:600;list-style:none;min-height:32px;display:flex;align-items:center}
+details.more > summary{cursor:pointer;color:var(--brand);font-size:14px;font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center}
 details.more > summary::-webkit-details-marker{display:none}
 details.more > summary::before{content:"+";display:inline-block;width:16px}
 details.more[open] > summary::before{content:"−"}
@@ -260,7 +262,7 @@ table.imp{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
 .res-monto{font:600 clamp(40px,6vw,64px)/1 var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .res-bajada{margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted);max-width:34ch}
 .res-sellos{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.stamp{flex:none;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);border:1.5px solid var(--brand);border-radius:6px;padding:7px 9px;transform:rotate(-3deg)}
+.stamp{flex:none;font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);border:1.5px solid var(--brand);border-radius:6px;padding:7px 9px;transform:rotate(-3deg)}
 .meta{font-size:14px;color:var(--muted)}
 .res-principal h2,.res-cmp h2,#resAvisosPanel h2,.antes h2,.res-juicio h2,.res-contacto h2{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.025em}
 .res-cmp h2{font-size:26px;letter-spacing:-.03em}
@@ -287,7 +289,7 @@ table.imp{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
 .neg{color:var(--bad)}
 .how{margin:0 0 14px;padding:12px 14px;background:var(--bg);border-radius:12px;font-size:14px;color:var(--muted);line-height:1.55}
 .how b{color:var(--ink);font-weight:600}
-.tag{display:inline-block;font:500 10.5px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.tag{display:inline-block;font:500 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
 .empty{font-size:15px;color:var(--muted);padding:16px 0 4px}
 .fine{font-size:13px;color:var(--muted);line-height:1.5}
 .res-acciones{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -345,7 +347,7 @@ table.cmp{width:100%;min-width:520px;border-collapse:collapse;font-size:15px;fon
 .avisos li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:12px;background:var(--bg)}
 .avisos li.warn{background:var(--warn);color:var(--warnText)}
 .avisos li.bad{background:var(--badSoft)}
-.pill{flex:none;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-top:2px;background:var(--soft);color:var(--ink)}
+.pill{flex:none;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-top:2px;background:var(--soft);color:var(--ink)}
 .warn .pill{background:var(--warnText);color:var(--warn)}
 .bad .pill{background:var(--bad);color:var(--surface)}
 .antes{display:flex;flex-direction:column;gap:16px;padding:28px}
