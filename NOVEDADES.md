@@ -4,9 +4,17 @@ Qué cambió en finiqa.cl en cada publicación, explicado en simple.
 Se publica los viernes en la tarde-noche; las urgencias salen el mismo día y se marcan como **urgente**.
 La UF y la UTM se actualizan solas todos los días y no se anotan aquí.
 
-## Próxima publicación: viernes 11-12-2026
+## Próxima publicación: viernes 18-12-2026
 
 - (Nada pendiente todavía.)
+
+## 11-12-2026
+
+- Bajo el total se explica qué es: lo que recibirías al firmar el finiquito, ya restados los descuentos.
+- «Según la normativa vigente», junto al total y en el resumen PDF, ya no lleva el ✓.
+- Las causas de término tienen nombres más cortos y fáciles de reconocer en el paso 2 (por ejemplo, «Desahucio (gerentes)» o «Renuncia voluntaria»). El resultado y el PDF siguen con los nombres completos.
+- La boleta en vivo usa nombres más claros: Por antigüedad, Mes de aviso, Vacaciones, Último sueldo, Pago adicional y Descuentos.
+- No cambió ningún cálculo. (PR #30)
 
 ## 05-12-2026 (publicación semanal del viernes 04-12)
 
