@@ -155,7 +155,7 @@ function render(){
   } else $('antReadout').innerHTML='';
   $('vacReadout').innerHTML = S.vacMode==='calc' ? (R.vacTxt || 'Ingresa las fechas del paso 2 para calcular tus días proporcionales.') : '';
   $('promVarReadout').innerHTML = R.promVar>0 ? 'Promedio mensual: <strong class="num">'+money(R.promVar)+'</strong>' : '';
-  $('gratHint').firstChild.textContent = 'En la liquidación: “Gratificación legal”. Tope mensual: '+money(R.topeGrat)+'. ';
+  $('gratHint').firstChild.textContent = 'En la liquidación: “Gratificación legal”. Tope mensual: '+money(R.topeGrat)+'. '+(AUTO.immPend && !manual.imm ? Mo.IMM_PENDIENTE.aviso+'. ' : '');
 
   // meta
   $('resMeta').textContent=Mo.meta(R);

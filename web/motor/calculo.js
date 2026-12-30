@@ -95,6 +95,9 @@ var PARAMS = {
 var IND = {"uf":{"2024-01":36733.04,"2024-02":36856.5,"2024-03":37093.52,"2024-04":37261.98,"2024-05":37438.91,"2024-06":37571.86,"2024-07":37578.95,"2024-08":37754.47,"2024-09":37910.42,"2024-10":37971.42,"2024-11":38247.92,"2024-12":38416.69,"2025-01":38384.41,"2025-02":38647.94,"2025-03":38894.11,"2025-04":39075.41,"2025-05":39189.45,"2025-06":39267.07,"2025-07":39179.01,"2025-08":39383.07,"2025-09":39485.65,"2025-10":39597.67,"2025-11":39643.59,"2025-12":39727.96,"2026-01":39706.07,"2026-02":39790.63,"2026-03":39841.72,"2026-04":40120.2,"2026-05":40610.69,"2026-06":40820.31,"2026-07":40844.79,"2026-08":40873.77,"2026-09":41057.2,"2026-10":41247.63},"utm":{"2024-12":67294,"2024-11":66628,"2024-10":66561,"2024-09":66362,"2024-08":65901,"2024-07":65967,"2024-06":65770,"2024-05":65443,"2024-04":65182,"2024-03":64793,"2024-02":64343,"2024-01":64666,"2025-12":69542,"2025-11":69542,"2025-10":69265,"2025-09":69265,"2025-08":68647,"2025-07":68923,"2025-06":68785,"2025-05":68648,"2025-04":68306,"2025-03":68034,"2025-02":67294,"2025-01":67429,"2026-11":72440,"2026-10":72151,"2026-09":71721,"2026-08":71649,"2026-07":71649,"2026-06":71506,"2026-05":70588,"2026-04":69889,"2026-03":69889,"2026-02":69611,"2026-01":69751},"ufUltima":["2026-11-09",41295.46]};
 // Ingreso mínimo mensual (trabajadores de 18 a 65 años), con la fecha desde la que rige
 var IMM_HIST = [['2023-05-01',440000],['2023-09-01',460000],['2024-07-01',500000],['2025-01-01',510636],['2025-05-01',529000],['2026-01-01',539000],['2026-05-01',553553]];
+// Reajuste que ya es ley (Ley 21.830) pero cuyo monto aún no se publica. Desde esa fecha se avisa que usamos el último valor conocido.
+// El aviso se apaga solo al agregar a IMM_HIST el valor que rige desde esa fecha.
+var IMM_PENDIENTE = {desde:'2027-01-01', aviso:'El sueldo mínimo de 2027 aún no se publica; usamos el último conocido'};
 // Suma a la tabla los valores de datos/indicadores.json (se actualiza a diario desde mindicador.cl).
 // Solo acepta meses "aaaa-mm" y valores dentro de los rangos de PARAMS. Devuelve cuántos valores cambiaron.
 function agregarIndicadores(j){
@@ -141,6 +144,8 @@ function calcAuto(S, hoy){
   var refImm=parseDate(S.fechaTermino)||ref, r=IMM_HIST[0];
   IMM_HIST.forEach(function(x){ if(parseDate(x[0])<=refImm) r=x; });
   A.imm=r[1]; A.immNota='Automático: vigente al '+fecha(refImm)+' (rige desde el '+fecha(parseDate(r[0]))+'). Sirve para el tope de la gratificación legal.';
+  A.immPend = refImm>=parseDate(IMM_PENDIENTE.desde) && r[0]<IMM_PENDIENTE.desde;
+  if(A.immPend) A.immNota=IMM_PENDIENTE.aviso+' (rige desde el '+fecha(parseDate(r[0]))+'). Sirve para el tope de la gratificación legal. Corrígelo si ya conoces el nuevo.';
   return A;
 }
 // Copia del estado con la UF, UTM e ingreso mínimo automáticos en los campos que no se escribieron a mano
@@ -297,7 +302,7 @@ function calcular(S, AUTO){
     (promVar?' + promedio variables '+money(promVar):'') + (S.incluirColMov&&colmov?' + colación y movilización '+money(colmov):'') + '.';
 
   if(sueldo>0 && imm>0 && sueldo<imm) W.push(['info','Tu sueldo base es menor al ingreso mínimo ('+money(imm)+'). Eso solo es válido con jornada parcial o si tienes comisiones que completan el mínimo.']);
-  if(grat>topeGrat*1.01 && imm>0) W.push(['info','Tu gratificación supera el tope legal mensual ('+money(topeGrat)+'). Puede ser una gratificación pactada; déjala si así aparece en tu liquidación.']);
+  if(grat>topeGrat*1.01 && imm>0) W.push(['info','Tu gratificación supera el tope legal mensual ('+money(topeGrat)+'). Puede ser una gratificación pactada; déjala si así aparece en tu liquidación.'+(AUTO.immPend && imm===AUTO.imm ? ' '+IMM_PENDIENTE.aviso+'.' : '')]);
   if(conTope) W.push(['info','Tu remuneración supera el tope de 90 UF ('+money(tope90)+'). Las indemnizaciones se calculan con ese tope.']);
   if(!sueldo) W.push(['warn','Falta el sueldo base (paso 2).']);
   // camposRaros: aviso por campo, para mostrarlo también bajo ese campo en la pantalla.
@@ -556,7 +561,7 @@ return {
   // formato
   money:money, num:num, plural:plural, nf0:nf0,
   // tablas
-  AFP:AFP, TRAMOS:TRAMOS, CAUSALES:CAUSALES, TIPOS:TIPOS, MESES_MAX_AFC:MESES_MAX_AFC, DEFAULTS:DEFAULTS, EJEMPLO:EJEMPLO, PARAMS:PARAMS, IND:IND, IMM_HIST:IMM_HIST, SOLSTICIO:SOLSTICIO, GRUPOS:GRUPOS,
+  AFP:AFP, TRAMOS:TRAMOS, CAUSALES:CAUSALES, TIPOS:TIPOS, MESES_MAX_AFC:MESES_MAX_AFC, DEFAULTS:DEFAULTS, EJEMPLO:EJEMPLO, PARAMS:PARAMS, IND:IND, IMM_HIST:IMM_HIST, IMM_PENDIENTE:IMM_PENDIENTE, SOLSTICIO:SOLSTICIO, GRUPOS:GRUPOS,
   // lectura de números
   parseMoney:parseMoney, parseSmart:parseSmart, parseDec:parseDec,
   // valores legales

@@ -103,6 +103,25 @@ prueba('UTM y descuentos', 'Fecha posterior a la tabla: usa el último valor y p
   igual([A.uf, A.utm], [41295.46, 72440]);
   igual(A.faltan.map(function(f){ return f.tipo+':'+f.key; }), ['uf:2026-11', 'utm:2026-12']);
 });
+prueba('UTM y descuentos', 'Ingreso mínimo de 2027 sin publicar: avisa y usa el último conocido', function(){
+  // Ley 21.830: se reajusta el 01-01-2027, con decreto a más tardar el 15-01-2027. El aviso se apaga solo al cargar el monto.
+  var A=M.calcAuto({fechaTermino:'2026-12-31', fechaPago:'2027-01-08'});
+  igual([A.imm, A.immPend], [553553, false], 'término en 2026: sin aviso');
+  A=M.calcAuto({fechaTermino:'2027-01-01'});
+  igual([A.imm, A.immPend], [553553, true], 'término en 2027: con aviso');
+  P.verdadero(A.immNota.indexOf('El sueldo mínimo de 2027 aún no se publica; usamos el último conocido')===0, 'la nota lo dice');
+  P.verdadero(A.immNota.indexOf('vigente')<0, 'no lo presenta como vigente');
+  function avisoTope(cambios){
+    var R=M.estimar(Object.assign({}, M.EJEMPLO, {gratMode:'mensual', gratMonto:'224.400', fechaTermino:'2027-01-20'}, cambios), {hoy:C.HOY, manual:cambios.imm?{imm:true}:{}});
+    return R.W.map(function(w){ return w[1]; }).filter(function(t){ return t.indexOf('supera el tope legal')>=0; });
+  }
+  var t=avisoTope({});
+  igual(t.length, 1); P.verdadero(t[0].indexOf('El sueldo mínimo de 2027 aún no se publica')>=0, 'el aviso del tope también lo dice');
+  igual(avisoTope({imm:'567.000'}).length, 0, 'con el monto nuevo escrito a mano no hay aviso');
+  M.IMM_HIST.push(['2027-01-01',567000]);
+  try { A=M.calcAuto({fechaTermino:'2027-01-20'}); igual([A.imm, A.immPend], [567000, false], 'al cargar el monto se apaga'); }
+  finally { M.IMM_HIST.pop(); }
+});
 prueba('UTM y descuentos', 'Fecha anterior a la tabla: usa el primer valor y avisa', function(){
   var A=M.calcAuto({fechaTermino:'2023-06-30'});
   igual([A.uf, A.utm, A.imm], [36733.04, 64666, 440000]);
